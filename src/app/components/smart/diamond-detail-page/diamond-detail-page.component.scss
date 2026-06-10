@@ -52,12 +52,30 @@
       padding-bottom: 10px;
     }
 
-    .diamond-scale, .diamond-price {
+    /* Section Description  */
+  .diamond-description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 1rem;
+    margin-bottom: 10px;
+
+    &::before {
+      color: var(--text-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+  }
+
+    .diamond-scale, .diamond-price, .diamond-color {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #f0f0f0;
-      padding-bottom: 12px;
+      padding-bottom: 5px;
       color: var(--text-main);
       font-weight: 500;
       font-size: 1.1rem;
@@ -70,8 +88,34 @@
       }
     }
 
-    .diamond-scale::before { content: "Mohs Scale"; }
-    .diamond-price::before { content: "Estimation Price"; }
+    .diamond-description::before { content: "Description"; }
+    .diamond-color::before       { content: "Couleur"; }
+    .diamond-scale::before       { content: "Mohs Scale"; }
+    .diamond-price::before       { content: "Estimation Price"; }
+
+    /* Bloc symbolique mis en avant */
+    .diamond-symbolism {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: #fff0f5;
+      border-left: 4px solid var(--primary-color);
+      border-radius: 8px;
+      padding: 14px 16px;
+
+      .symbolism-icon {
+        font-size: 1.4rem;
+        line-height: 1.5;
+      }
+
+      p {
+        margin: 0;
+        color: var(--text-main);
+        font-style: italic;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+    }
 
     /* Bouton retour stylisé */
     .btn-back {

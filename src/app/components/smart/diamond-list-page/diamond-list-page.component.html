@@ -1,2 +1,8 @@
-<!-- appel du composant diamond list pour afficher la liste récupéré via le service -->
-<app-diamond-list [diamonds]="diamsFromService"/>
+<!-- barre de recherche au-dessus du layout, sur toute la largeur -->
+<app-diamond-search-bar (searchChange)="receiptSearchTerm($event)" />
+
+<!-- layout flex : sidebar à gauche + grille de cartes à droite -->
+<div class="page-layout">
+  <app-diamond-side-bar (filterChange)="receiptFilters($event)" />
+  <app-diamond-list [diamonds]="filteredDiamonds" />
+</div>

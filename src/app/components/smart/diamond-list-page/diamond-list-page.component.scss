@@ -1,0 +1,12 @@
+/* Conteneur principal de la page */
+:host {
+  display: block;
+  padding: 20px;
+}
+
+/* Layout flex : sidebar à gauche, grille de cartes à droite */
+.page-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}

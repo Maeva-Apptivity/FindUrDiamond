@@ -1,0 +1,12 @@
+<!-- Barre de recherche pour filtrer les diamants -->
+<div class="search-container">
+
+    <!-- Champ de texte avec une variable locale #searchInput pour récupérer sa valeur -->
+    <input
+        #searchInput
+        type="text"
+        placeholder="Rechercher un diamant..."
+        (input)="onSearch(searchInput.value)"
+    />
+
+</div>
