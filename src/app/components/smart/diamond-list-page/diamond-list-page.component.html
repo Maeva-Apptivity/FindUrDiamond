@@ -1,2 +1,5 @@
-<!-- appel du composant diamond list pour afficher la liste récupéré via le service -->
-<app-diamond-list [diamonds]="diamsFromService"/>
+<!-- appel du composant barre de recherche, on écoute l'événement searchChange pour récupérer le terme saisi -->
+<app-diamond-search-bar (searchChange)="receiptSearchTerm($event)" />
+
+<!-- appel du composant diamond list avec la liste filtrée -->
+<app-diamond-list [diamonds]="filteredDiamonds" />
