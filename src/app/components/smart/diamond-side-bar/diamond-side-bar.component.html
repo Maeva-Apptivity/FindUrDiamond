@@ -1,6 +1,31 @@
+<div class="sidebar">
 
-<div>
-    @for (category of categories(); track category) {
-        <li>{{category}}</li>
+  <!-- Section filtre par budget -->
+  <div class="filter-section">
+    <h3 class="filter-title">Budget</h3>
+
+    @for (option of budgetOptions; track option.value) {
+      <button
+        class="filter-btn"
+        [class.active]="selectedBudget === option.value"
+        (click)="onBudgetChange(option.value)">
+        {{ option.label }}
+      </button>
     }
+  </div>
+
+  <!-- Section filtre par occasion -->
+  <div class="filter-section">
+    <h3 class="filter-title">Occasion</h3>
+
+    @for (option of occasionOptions; track option.value) {
+      <button
+        class="filter-btn"
+        [class.active]="selectedOccasion === option.value"
+        (click)="onOccasionChange(option.value)">
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
 </div>

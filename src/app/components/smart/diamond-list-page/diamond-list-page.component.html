@@ -1,5 +1,8 @@
-<!-- appel du composant barre de recherche, on écoute l'événement searchChange pour récupérer le terme saisi -->
+<!-- barre de recherche au-dessus du layout, sur toute la largeur -->
 <app-diamond-search-bar (searchChange)="receiptSearchTerm($event)" />
 
-<!-- appel du composant diamond list avec la liste filtrée -->
-<app-diamond-list [diamonds]="filteredDiamonds" />
+<!-- layout flex : sidebar à gauche + grille de cartes à droite -->
+<div class="page-layout">
+  <app-diamond-side-bar (filterChange)="receiptFilters($event)" />
+  <app-diamond-list [diamonds]="filteredDiamonds" />
+</div>

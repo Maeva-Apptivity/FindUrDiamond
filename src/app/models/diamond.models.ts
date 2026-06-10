@@ -4,7 +4,16 @@ export interface Diamond {
     name : string;
     image : string;
     description: string;
-    mohsValue: number; 
+    mohsValue: number;
     priceMin: number;
     priceMax: number;
+    color: string;
+    symbolism: string;
+    occasion: string;
+}
+
+// interface représentant les critères de filtrage sélectionnés dans la sidebar
+export interface DiamondFilters {
+    budget: 'all' | 'affordable' | 'medium' | 'premium';
+    occasion: string;
 }

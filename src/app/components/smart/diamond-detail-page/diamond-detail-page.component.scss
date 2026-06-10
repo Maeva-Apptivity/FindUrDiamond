@@ -70,7 +70,7 @@
     }
   }
 
-    .diamond-scale, .diamond-price {
+    .diamond-scale, .diamond-price, .diamond-color {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -89,8 +89,33 @@
     }
 
     .diamond-description::before { content: "Description"; }
-    .diamond-scale::before { content: "Mohs Scale"; }
-    .diamond-price::before { content: "Estimation Price"; }
+    .diamond-color::before       { content: "Couleur"; }
+    .diamond-scale::before       { content: "Mohs Scale"; }
+    .diamond-price::before       { content: "Estimation Price"; }
+
+    /* Bloc symbolique mis en avant */
+    .diamond-symbolism {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: #fff0f5;
+      border-left: 4px solid var(--primary-color);
+      border-radius: 8px;
+      padding: 14px 16px;
+
+      .symbolism-icon {
+        font-size: 1.4rem;
+        line-height: 1.5;
+      }
+
+      p {
+        margin: 0;
+        color: var(--text-main);
+        font-style: italic;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+    }
 
     /* Bouton retour stylisé */
     .btn-back {

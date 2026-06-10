@@ -1,0 +1,75 @@
+/* Conteneur principal de la sidebar */
+:host {
+  display: block;
+}
+
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+
+  /* margin-top : pousse la sidebar vers le bas pour aligner son haut
+     avec le début des cartes (les cartes ont margin-top: 20px dans leur conteneur) */
+  margin-top: 20px;
+
+  /* height : couvre exactement 2 rangées de cartes
+     calcul : (hauteur 1 carte × 2) + (1 gap entre rangées)
+             = (366px × 2) + 16px = 748px ≈ 750px */
+  height: 750px;
+
+  overflow-y: auto;
+  position: sticky;
+  top: 20px;
+}
+
+/* Chaque section de filtre (budget, occasion) */
+.filter-section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Titre de chaque section */
+.filter-title {
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+}
+
+/* Bouton de filtre individuel */
+.filter-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: none;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: var(--font-family);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  /* Style du bouton actif (filtre sélectionné) */
+  &.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
