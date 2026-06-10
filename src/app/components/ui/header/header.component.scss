@@ -1,0 +1,44 @@
+/* Barre de navigation principale */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 70px;
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+  box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+/* Groupe logo : icône + texte côte à côte */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Taille de l'icône SVG diamant */
+.logo-icon {
+  width: 44px;
+  height: 36px;
+}
+
+/* Nom du site */
+.logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+}
+
+/* La partie "Ur" en couleur dorée pour se démarquer */
+.logo-highlight {
+  color: #ffe082;
+}
+
+/* Slogan à droite */
+.slogan {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  margin: 0;
+}
