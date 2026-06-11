@@ -4,7 +4,7 @@
 <div class="diamond-card" (click)="showDetails()">  <!-- Déclenche la methode showdetails au clic de l'event binding(click)-->
 
     <div class="details-row">
-        <div class="label"> Name :</div>
+        <div class="label">Nom :</div>
         <div class="diamond-name">{{diams.name}}</div> <!-- Noms des diamants  -->
     </div>
 
@@ -13,13 +13,13 @@
     </div>
 
     <div class="details-row">
-        <div class="label">Mohs scale : </div> 
+        <div class="label">Échelle de Mohs :</div>
         <div class="diamond-scale">{{diams.mohsValue}}</div> <!-- Echelle de Mohs des diamants -->
     </div>
 
     <div class="details-row">
-        <div class="label">Price per carat :</div> 
-        <div class="diamond-value">{{diams.priceMin | currency :'USD':'symbol':'1.0-0' }}</div> <!-- Prix au carat des diamants -->
+        <div class="label">Prix au carat :</div>
+        <div class="diamond-value">{{diams.priceMin | currency :'EUR':'symbol':'1.0-0' }}</div> <!-- Prix au carat des diamants -->
     </div>
 
 </div>

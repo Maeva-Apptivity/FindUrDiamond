@@ -4,28 +4,51 @@
 @if (diams) {
     <div class="details-container"> <!-- contenant de la page  -->
 
-        <div class="image-section"><!-- section dédiée à l'image du diamant récupéré -->
-            <img [src]="diams?.image" alt="diams?.name">
+        <div class="detail-card main-card">
+            <div class="image-section"><!-- section dédiée à l'image du diamant récupéré -->
+                <img [src]="diams?.image" [alt]="diams?.name">
+            </div>
+
+            <div class="info-section"> <!-- section dédiée aux information du diamant récupéré -->
+                <h1 class="diamond-name">{{diams?.name}}</h1>
+                <p class="diamond-description">{{diams?.description}}</p>
+                <p class="diamond-color">{{diams?.color}}</p>
+                <p class="diamond-scale">{{diams?.mohsValue}}</p>
+                <p class="diamond-price">
+                    {{diams?.priceMin| currency: 'EUR': 'symbol': '1.0-0'}} - {{diams?.priceMax | currency : 'EUR': 'symbol': '1.0-0'}}
+                </p>
+            </div>
         </div>
 
-        <div class="info-section"> <!-- section dédiée aux information du diamant récupéré -->
-            <h1 class="diamond-name">{{diams?.name}}</h1>
-            <p class="diamond-description">{{diams?.description}}</p>
-            <p class="diamond-color">{{diams?.color}}</p>
-            <p class="diamond-scale">{{diams?.mohsValue}}</p>
-            <p class="diamond-price">
-                {{diams?.priceMin| currency: 'USD': 'symbol': '1.0-0'}} - {{diams?.priceMax | currency : 'USD': 'symbol': '1.0-0'}}
-            </p>
+        <div class="detail-card secondary-card">
             <!-- bloc symbolique : ce que représente la pierre -->
             <div class="diamond-symbolism">
                 <span class="symbolism-icon">✨</span>
-                <p>{{diams?.symbolism}}</p>
+                <div>
+                    <h2>Signification</h2>
+                    <p>{{diams?.symbolism}}</p>
+                </div>
             </div>
-            <button class="btn-back" (click)="goBack()"> Go back </button>
+
+            <p class="diamond-occasion">{{diams?.occasion}}</p>
+
+            <!-- idées de pendentifs cadeaux -->
+            @if (diams.giftIdeas.length) {
+            <div class="pendant-ideas">
+                <h3 class="pendant-title">Idées de pendentifs cadeaux</h3>
+                <ul class="pendant-list">
+                    @for (idea of diams.giftIdeas; track idea) {
+                    <li class="pendant-item">{{ idea }}</li>
+                    }
+                </ul>
+            </div>
+            }
+
+            <button class="btn-back" (click)="goBack()">Retour</button>
         </div>
 
     </div>
 
 }@else {
-    <p class="error-message">Diamond not found...</p>
+    <p class="error-message">Diamant introuvable...</p>
 }
