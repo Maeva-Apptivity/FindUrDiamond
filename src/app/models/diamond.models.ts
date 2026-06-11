@@ -10,6 +10,7 @@ export interface Diamond {
     color: string;
     symbolism: string;
     occasion: string;
+    giftIdeas: string[];
 }
 
 // interface représentant les critères de filtrage sélectionnés dans la sidebar

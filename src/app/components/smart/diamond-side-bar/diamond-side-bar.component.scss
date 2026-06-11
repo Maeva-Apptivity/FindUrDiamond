@@ -1,32 +1,50 @@
 /* Conteneur principal de la sidebar */
 :host {
   display: block;
+  flex: 0 0 260px;
 }
 
 .sidebar {
-  width: 220px;
-  min-width: 220px;
-  background-color: var(--card-bg);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  padding: 20px;
-
-  /* margin-top : pousse la sidebar vers le bas pour aligner son haut
-     avec le début des cartes (les cartes ont margin-top: 20px dans leur conteneur) */
-  margin-top: 20px;
-
-  /* height : couvre exactement 2 rangées de cartes
-     calcul : (hauteur 1 carte × 2) + (1 gap entre rangées)
-             = (366px × 2) + 16px = 748px ≈ 750px */
-  height: 750px;
-
-  overflow-y: auto;
   position: sticky;
   top: 20px;
+  width: 260px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--card-bg);
+  border: 1px solid rgba(233, 30, 99, 0.12);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  font-family: var(--font-family);
+}
+
+.sidebar-header {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-kicker {
+  display: block;
+  color: var(--text-label);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-title {
+  color: var(--primary-color);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  margin: 6px 0 0;
 }
 
 /* Chaque section de filtre (budget, occasion) */
 .filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-bottom: 24px;
 
   &:last-child {
@@ -36,33 +54,71 @@
 
 /* Titre de chaque section */
 .filter-title {
-  color: var(--primary-color);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  margin: 0 0 10px;
+  margin: 0 0 2px;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.12);
+  }
 }
 
 /* Bouton de filtre individuel */
 .filter-btn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  text-align: left;
-  padding: 8px 12px;
-  margin-bottom: 6px;
-  background: none;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.82rem;
-  font-family: var(--font-family);
+  min-height: 42px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
   color: var(--text-main);
-  transition: all 0.2s ease;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  &::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px #d9d9d9;
+    flex: 0 0 auto;
+    margin-left: 10px;
+  }
 
   &:hover {
-    border-color: var(--primary-color);
+    border-color: rgba(233, 30, 99, 0.45);
     color: var(--primary-color);
+    box-shadow: 0 8px 18px rgba(233, 30, 99, 0.1);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(233, 30, 99, 0.22);
+    outline-offset: 2px;
   }
 
   /* Style du bouton actif (filtre sélectionné) */
@@ -70,6 +126,40 @@
     background-color: var(--primary-color);
     border-color: var(--primary-color);
     color: #ffffff;
-    font-weight: 600;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(233, 30, 99, 0.22);
+
+    &::after {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  :host {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .sidebar {
+    position: static;
+    width: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    padding: 16px;
+  }
+
+  .filter-section {
+    gap: 7px;
+  }
+
+  .filter-btn {
+    min-height: 40px;
+    font-size: 0.84rem;
   }
 }

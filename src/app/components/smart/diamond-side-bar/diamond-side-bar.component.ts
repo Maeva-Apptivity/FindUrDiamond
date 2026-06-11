@@ -19,19 +19,19 @@ export class DiamondSideBarComponent {
   // liste des options de budget disponibles
   budgetOptions: { value: DiamondFilters['budget']; label: string }[] = [
     { value: 'all',        label: 'Tous les budgets' },
-    { value: 'affordable', label: 'Abordable  (< 2 000 $)' },
-    { value: 'medium',     label: 'Moyen  (2 000 – 10 000 $)' },
-    { value: 'premium',    label: 'Premium  (> 10 000 $)' },
+    { value: 'affordable', label: 'Abordable' },
+    { value: 'medium',     label: 'Budget moyen' },
+    { value: 'premium',    label: 'Haut de gamme' },
   ];
 
   // liste des occasions disponibles
   occasionOptions: { value: string; label: string }[] = [
-    { value: 'all',           label: 'Toutes occasions' },
-    { value: 'fiancailles',   label: '💍 Fiançailles' },
-    { value: 'mariage',       label: '👰 Mariage' },
-    { value: 'saint-valentin',label: '❤️ Saint-Valentin' },
-    { value: 'anniversaire',  label: '🎂 Anniversaire' },
-    { value: 'cadeau',        label: '🎁 Cadeau' },
+    { value: 'all',           label: 'Toutes les occasions' },
+    { value: 'fiancailles',   label: 'Fiançailles' },
+    { value: 'mariage',       label: 'Mariage' },
+    { value: 'saint-valentin',label: 'Saint-Valentin' },
+    { value: 'anniversaire',  label: 'Anniversaire' },
+    { value: 'cadeau',        label: 'Cadeau' },
   ];
 
   // handler pour le changement de budget : met à jour et émet

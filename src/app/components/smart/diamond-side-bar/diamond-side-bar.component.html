@@ -1,4 +1,8 @@
 <div class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-kicker">Recherche guidée</span>
+    <h2 class="sidebar-title">Filtres</h2>
+  </div>
 
   <!-- Section filtre par budget -->
   <div class="filter-section">
@@ -6,10 +10,12 @@
 
     @for (option of budgetOptions; track option.value) {
       <button
+        type="button"
         class="filter-btn"
         [class.active]="selectedBudget === option.value"
+        [attr.aria-pressed]="selectedBudget === option.value"
         (click)="onBudgetChange(option.value)">
-        {{ option.label }}
+        <span>{{ option.label }}</span>
       </button>
     }
   </div>
@@ -20,10 +26,12 @@
 
     @for (option of occasionOptions; track option.value) {
       <button
+        type="button"
         class="filter-btn"
         [class.active]="selectedOccasion === option.value"
+        [attr.aria-pressed]="selectedOccasion === option.value"
         (click)="onOccasionChange(option.value)">
-        {{ option.label }}
+        <span>{{ option.label }}</span>
       </button>
     }
   </div>
